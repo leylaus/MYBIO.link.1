@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Continue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #00C853, #00E676);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+      text-align: center;
+    }
+
+    .ghost {
+      font-size: 70px;
+      animation: float 2s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .button {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 35px;
+      border: 2px solid white;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .button:hover {
+      background-color: #ffffff;
+      color: #00C853;
+      transform: scale(1.05);
+    }
+
+    #bot-msg {
+      display: none;
+      font-size: 18px;
+      max-width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <div class="ghost">👻</div>
+  <h1 id="main-title">This browser may block direct access</h1>
+  <p id="main-text">Tap the button below to continue</p>
+  <button class="button" onclick="go()" id="main-button">Tap Here to Continue</button>
+  <p style="margin-top: 20px;">If it doesn’t open, use the 3 dots and tap “Open in browser”.</p>
+
+  <p id="bot-msg">This is a demo page. Nothing to see here.</p>
+
+  <script>
+    function isBot() {
+      const bots = ['snapchat', 'facebook', 'twitter', 'bot', 'crawler', 'spider'];
+      const agent = navigator.userAgent.toLowerCase();
+      return bots.some(bot => agent.includes(bot));
+    }
+
+    function go() {
+      if (isBot()) {
+        document.getElementById('main-title').style.display = 'none';
+        document.getElementById('main-text').style.display = 'none';
+        document.getElementById('main-button').style.display = 'none';
+        document.querySelector('.ghost').style.display = 'none';
+        document.getElementById('bot-msg').style.display = 'block';
+        return;
+      }
+
+      const encodedUrl = "aHR0cHM6Ly9zbWFydHNlY3VyZWRsaW5rLmNvbS9zP2E9MjcwMzc5JnNtPTUwNDY4JmNvPTMzMjA0NCZtdD0xOSZzMT11c2Vy";
+      const decodedUrl = atob(encodedUrl);
+      window.open(decodedUrl, "_blank");
+    }
+
+    if (isBot()) {
+      document.getElementById('main-title').style.display = 'none';
+      document.getElementById('main-text').style.display = 'none';
+      document.getElementById('main-button').style.display = 'none';
+      document.querySelector('.ghost').style.display = 'none';
+      document.getElementById('bot-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
